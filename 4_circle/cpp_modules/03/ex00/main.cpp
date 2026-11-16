@@ -1,38 +1,33 @@
+
 #include "ClapTrap.hpp"
 #include <iostream>
 
 int main()
 {
-    std::cout << "\n=== TEST 1 : CONSTRUCTEUR ===" << std::endl;
+    std::cout << "\n=== CONSTRUCTEURS ===" << std::endl;
+    ClapTrap a;
     ClapTrap bob("Bob");
+    ClapTrap copie(bob);
 
-    std::cout << "\n=== TEST 2 : ATTAQUE ===" << std::endl;
-    bob.attack("Kevin");
+    std::cout << "\n=== AFFECTATION ===" << std::endl;
+    a = bob;
+    ClapTrap& ref = a;
+    a = ref;
 
-    std::cout << "\n=== TEST 3 : DEGATS ===" << std::endl;
-    bob.takeDamage(3);
-    bob.takeDamage(4);
-
-    std::cout << "\n=== TEST 4 : REPARATION ===" << std::endl;
+    std::cout << "\n=== ATTAQUES ET ENERGIE ===" << std::endl;
+    for (int i = 0; i < 10; i++)
+        bob.attack("Enemy");
+    bob.attack("Enemy");
     bob.beRepaired(5);
 
-    std::cout << "\n=== TEST 5 : DEGATS MORTELS ===" << std::endl;
-    bob.takeDamage(100);
+    std::cout << "\n=== DEGATS ET REPARATION ===" << std::endl;
+    ClapTrap tank("Tank");
+    tank.takeDamage(4);
+    tank.beRepaired(2);
+    tank.takeDamage(100);
+    tank.attack("Enemy");
+    tank.beRepaired(5);
 
-    std::cout << "\n=== TEST 6 : ACTIONS SANS VIE ===" << std::endl;
-    bob.attack("Kevin");
-    bob.beRepaired(10);
-
-    std::cout << "\n=== TEST 7 : ENERGIE EPUISEE ===" << std::endl;
-    ClapTrap alice("Alice");
-
-    for (int i = 0; i < 10; i++)
-        alice.attack("Enemy");
-
-    alice.attack("Enemy");
-    alice.beRepaired(5);
-
-    std::cout << "\n=== TEST 8 : DESTRUCTEURS ===" << std::endl;
-
+    std::cout << "\n=== DESTRUCTION ===" << std::endl;
     return 0;
 }

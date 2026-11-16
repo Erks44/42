@@ -1,14 +1,40 @@
 #include "ClapTrap.hpp"
 
+ClapTrap::ClapTrap() : hit_points(10), energy(10), attacks_damage(0)
+{
+	std::cout << "ClapTrap default constructor called" << std::endl;
+}
+
+ClapTrap::ClapTrap(const ClapTrap& other)
+{
+	this->name = other.name;
+	this->hit_points = other.hit_points;
+	this->energy = other.energy;
+	this->attacks_damage = other.attacks_damage;
+	std::cout << "ClapTrap copy constructor called" << std::endl;
+}
+
 ClapTrap::ClapTrap(std::string name) :
 		name(name), hit_points(10), energy(10), attacks_damage(0)
 {
-	std::cout << "ClapTrap created" << std::endl;
+	std::cout << "ClapTrap " << name << " created" << std::endl;
 }
 
 ClapTrap::~ClapTrap()
 {
-	std::cout << "ClapTrap destroyed" << std::endl;
+	std::cout << "ClapTrap " << name << " destroyed" << std::endl;
+}
+
+ClapTrap& ClapTrap::operator=(const ClapTrap& other)
+{
+	if (this == &other)
+    	return (*this);
+	this->name = other.name;
+	this->hit_points = other.hit_points;
+	this->energy = other.energy;
+	this->attacks_damage = other.attacks_damage;
+	std::cout << "Copy assigment operator called" << std::endl;
+	return(*this);
 }
 
 void ClapTrap::attack(const std::string& target)
